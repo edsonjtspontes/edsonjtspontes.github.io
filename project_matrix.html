@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix IoT Display | Edson Pontes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --bg: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --border: #334155;
+
+            /* Syntax Hihglighting */
+            --code-bg: #1e293b;
+            --code-purple: #c678dd;
+            --code-blue: #61afef;
+            --code-green: #98c379;
+            --code-cyan: #56b6c2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Nav */
+        .navbar {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: color 0.2s;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.95)),
+                url('assets/media/matix/Matriz_foto.jpg') no-repeat center center/cover;
+            padding: 4rem 2rem;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(56, 189, 248, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        /* Content */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Interactive Demo Layout */
+        .demo-split {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 4rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .phone-mockup {
+            width: 320px;
+            height: 640px;
+            background: #000;
+            border-radius: 40px;
+            border: 8px solid #333;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin: 0 auto;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #0f172a;
+            overflow-y: auto;
+            padding: 15px;
+        }
+
+        .app-btn {
+            background: #334155;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            width: 100%;
+            margin-bottom: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .app-btn:hover {
+            background: #475569;
+        }
+
+        /* Feature Icons */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            transition: transform 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        /* Architecture Section */
+        .arch-section {
+            margin-bottom: 6rem;
+        }
+
+        .arch-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .arch-desc {
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 800px;
+            font-size: 1.1rem;
+        }
+
+        .problem-solution-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 3rem;
+        }
+
+        .ps-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.75rem;
+        }
+
+        .ps-text {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Code Block Card */
+        .code-card {
+            background: #151b26;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-header {
+            padding: 1rem 1.5rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 700;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            background: #1a2230;
+            font-size: 0.95rem;
+        }
+
+        pre {
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.9rem;
+            background: transparent;
+            margin: 0;
+            border: none;
+        }
+
+        code {
+            color: #abb2bf;
+            font-family: inherit;
+        }
+
+        .keyword {
+            color: #c678dd;
+        }
+
+        .type {
+            color: #c678dd;
+        }
+
+        .string {
+            color: #98c379;
+        }
+
+        .function {
+            color: #61afef;
+        }
+
+        .comment {
+            color: #5c6370;
+            font-style: italic;
+        }
+
+        .operator {
+            color: #56b6c2;
+        }
+
+        /* Media */
+        .media-container {
+            margin-bottom: 0;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            background: #000;
+        }
+
+        video,
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .problem-solution-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .demo-split {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .media-grid-mobile {
+                grid-template-columns: 1fr !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="back-link">← Back to Portfolio</a>
+        <span style="font-weight: 600;">Matrix IoT</span>
+    </nav>
+
+    <section class="hero">
+        <div style="max-width: 800px; z-index: 2;">
+            <span class="badge">IOT ARCHITECTURE</span>
+            <h1>Matrix LED<br>Smart Controller</h1>
+            <p
+                style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; margin-bottom: 2rem;">
+                A high-performance asynchronous web server running entirely on embedded hardware (ESP8266),
+                delivering a 60FPS responsive UI/UX without cloud dependency.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- 1. Interactive Web Interface (Moved to Top) -->
+        <div class="demo-split">
+            <div>
+                <h2 style="margin-bottom: 2rem;">Interactive Web Interface</h2>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                    The controller serves a responsive Single Page Application (SPA) stored in the microcontroller's
+                    filesystem (LittleFS).
+                </p>
+                <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                    Try the interactive mockup on the right. This is an exact replica of the interface generated
+                    by the device. It demonstrates the focus on <strong>UX/UI design</strong>,
+                    <strong>colour theory</strong>, and <strong>responsive layout</strong>.
+                </p>
+
+                <div style="margin-top: 2rem;">
+                    <div style="display:flex; gap: 1rem; margin-bottom: 1rem;">
+                        <div
+                            style="width: 40px; height: 40px; background: #334155; border-radius: 8px; display:flex; align-items:center; justify-content:center; font-size: 1.2rem;">
+                            🚀</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Fast Response</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Asynchronous web server ensures
+                                immediate feedback.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap: 1rem; margin-bottom: 1rem;">
+                        <div
+                            style="width: 40px; height: 40px; background: #334155; border-radius: 8px; display:flex; align-items:center; justify-content:center; font-size: 1.2rem;">
+                            ⏰</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Live Clock System</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Fully configurable timezones, 12/24h
+                                formats, and scrolling options.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap: 1rem;">
+                        <div
+                            style="width: 40px; height: 40px; background: #334155; border-radius: 8px; display:flex; align-items:center; justify-content:center; font-size: 1.2rem;">
+                            🎨</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Custom Art Tool</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Built-in pixel art editor with JSON
+                                persistence.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHONE MOCKUP -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <!-- Embedded Interface Replica -->
+                    <div style="text-align:center; margin-bottom:20px;">
+                        <h3 style="color:#38bdf8; font-weight:800; margin-top:20px;">IOT MATRIX V9.4</h3>
+                    </div>
+
+                    <div
+                        style="background: var(--card-bg); padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--border);">
+                        <div
+                            style="font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; color: var(--text-muted);">
+                            Visual Effects</div>
+                        <button class="app-btn" style="width:100%; margin-bottom:10px;"><span>🔄</span> Auto
+                            Cycle</button>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                            <button class="app-btn" style="margin:0;"><span>🌈</span>Rainbow</button>
+                            <button class="app-btn" style="margin:0;"><span>🔥</span>Fire</button>
+                            <button class="app-btn" style="margin:0;"><span>🌌</span>Plasma</button>
+                            <button class="app-btn" style="margin:0;"><span>🌊</span>Wave</button>
+                            <button class="app-btn" style="margin:0;"><span>🌀</span>Spiral</button>
+                            <button class="app-btn" style="margin:0;"><span>✨</span>Sparkle</button>
+                            <button class="app-btn" style="margin:0;"><span>🌧️</span>Rain</button>
+                            <button class="app-btn" style="margin:0;"><span>🕶️</span>Scanner</button>
+                            <button class="app-btn" style="margin:0;"><span>🎲</span>Dice</button>
+                        </div>
+                        <div
+                            style="display:flex; align-items:center; justify-content:space-between; color:#94a3b8; font-size:0.8rem; margin-top:10px;">
+                            <span>Speed</span>
+                            <div
+                                style="width:60%; height:4px; background:#334155; border-radius:2px; position:relative;">
+                                <div style="width:50%; height:100%; background:var(--primary); border-radius:2px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div
+                        style="background: var(--card-bg); padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--border);">
+                        <div
+                            style="font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; color: var(--text-muted);">
+                            Clock Station</div>
+                        <button class="app-btn"
+                            style="width:100%; background:linear-gradient(135deg,#ec4899,#8b5cf6);">⏰ SHOW
+                            CLOCK</button>
+                    </div>
+
+                    <div
+                        style="background: var(--card-bg); padding: 15px; border-radius: 12px; margin-bottom: 15px; border: 1px solid var(--border);">
+                        <div
+                            style="font-weight: 600; font-size: 0.9rem; margin-bottom: 10px; color: var(--text-muted);">
+                            Pixel Creator</div>
+                        <div
+                            style="display:grid; grid-template-columns:repeat(8,1fr); gap:2px; background:#000; padding:4px; border-radius:8px; aspect-ratio:1; margin-bottom:10px;">
+                            <!-- Generating Grid Mockup -->
+                            <script>
+                                for (let i = 0; i < 64; i++) {
+                                    document.write(`<div style="background:${i % 9 == 0 ? '#ec4899' : '#111'}; border-radius:2px;"></div>`);
+                                }
+                            </script>
+                        </div>
+                        <div style="display:flex; gap:5px;">
+                            <button class="app-btn" style="flex:1; padding:10px; margin:0;">Fill</button>
+                            <button class="app-btn"
+                                style="flex:1; padding:10px; margin:0; background:var(--bg); border:1px solid #334155;">Clear</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Feature Grid (Moved Down) -->
+        <div class="feature-grid">
+            <div class="feature-card">
+                <span class="icon">🚀</span>
+                <h3>Async WebServer</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Non-blocking architecture handles concurrent
+                    API calls and WebSocket streams without freezing the LED animations.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">🎨</span>
+                <h3>Custom Pixel Engine</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Written in C++ to drive WS2812B LEDs with
+                    precise timing, supporting 12+ real-time generated effects.</p>
+            </div>
+            <div class="feature-card">
+                <span class="icon">💾</span>
+                <h3>LittleFS Storage</h3>
+                <p style="color: var(--text-muted); margin-top: 0.5rem;">Stores the entire Single Page Application
+                    (HTML/CSS/JS) compressed on the microcontroller's flash memory.</p>
+            </div>
+        </div>
+
+        <!-- 3. Firmware Architecture (Moved Down) -->
+        <div class="arch-section">
+            <h2 class="arch-title">Firmware Architecture</h2>
+            <p class="arch-desc">
+                The challenge was to maintain a steady 60FPS refresh rate on the LEDs while simultaneously serving a
+                responsive web interface. Blocking code was strictly prohibited.
+            </p>
+
+            <div class="problem-solution-grid">
+                <div>
+                    <h3 class="ps-title">Problem</h3>
+                    <p class="ps-text">
+                        Standard WiFi libraries block the main loop for hundreds of milliseconds, causing visible LED
+                        glitches and animation stutters.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="ps-title">Solution</h3>
+                    <p class="ps-text">
+                        Utilized <strong>ESPAsyncWebServer</strong> and non-blocking state machines to handle network
+                        traffic in the background without interrupting the render loop.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Code Block -->
+            <div class="code-card">
+                <div class="code-header">server_setup.cpp</div>
+                <pre><code><span class="keyword">void</span> <span class="function">setupServer</span>() {
+    <span class="comment">// Serve SPA from LittleFS</span>
+    server.<span class="function">on</span>(<span class="string">"/"</span>, HTTP_GET, [](<span class="type">AsyncWebServerRequest</span> *request){
+        request-><span class="function">send</span>(LittleFS, <span class="string">"/index.html"</span>, <span class="string">"text/html"</span>);
+    });
+
+    <span class="comment">// API Endpoint for Color Control</span>
+    server.<span class="function">on</span>(<span class="string">"/api/color"</span>, HTTP_POST, [](<span class="type">AsyncWebServerRequest</span> *request){
+        <span class="keyword">if</span> (request-><span class="function">hasParam</span>(<span class="string">"r"</span>, <span class="keyword">true</span>)) {
+             red = request-><span class="function">getParam</span>(<span class="string">"r"</span>, <span class="keyword">true</span>)-><span class="function">value</span>().<span class="function">toInt</span>();
+             <span class="function">updateMatrix</span>(); <span class="comment">// Trigger non-blocking update</span>
+        }
+        request-><span class="function">send</span>(200, <span class="string">"text/plain"</span>, <span class="string">"OK"</span>);
+    });
+    
+    server.<span class="function">begin</span>();
+}</code></pre>
+            </div>
+        </div>
+
+        <!-- 4. Videos (Side by Side & Auto-Play on Scroll) -->
+        <div style="margin-bottom: 6rem;">
+            <h2 style="font-size: 2rem; margin-bottom: 2rem;">Build Process & Demo</h2>
+
+            <div class="media-grid-mobile" style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                <div class="media-container">
+                    <video src="assets/media/matix/Design sem nome.mp4" controls autoplay muted loop playsinline
+                        preload="auto" class="autoplay-video"></video>
+                </div>
+                <div class="media-container">
+                    <video src="assets/media/matix/Time Lapse matriz topo.mp4" controls autoplay muted loop playsinline
+                        preload="auto" class="autoplay-video"></video>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--text-muted);">
+        <p>&copy; 2026 Matrix IoT Project</p>
+    </footer>
+
+    <!-- Auto-Play Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Select all videos in media containers
+            const videos = document.querySelectorAll('video');
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const video = entry.target;
+
+                    if (entry.isIntersecting) {
+                        // Browser policy requires mute for autoplay
+                        video.muted = true;
+
+                        const playPromise = video.play();
+                        if (playPromise !== undefined) {
+                            playPromise.then(_ => {
+                                // Autoplay started!
+                            }).catch(error => {
+                                console.log("Auto-play prevented:", error);
+                            });
+                        }
+                    } else {
+                        video.pause();
+                    }
+                });
+            }, {
+                threshold: 0.25,  // Start when 25% visible
+                rootMargin: "0px 0px -100px 0px" // Trigger slightly before it leaves screen? No, keep it simple.
+            });
+
+            videos.forEach(video => {
+                // Ensure attributes are set correctly for autoplay policy
+                video.setAttribute('playsinline', '');
+                video.setAttribute('muted', '');
+                video.muted = true;
+                observer.observe(video);
+            });
+        });
+    </script>
+</body>
+
+</html>

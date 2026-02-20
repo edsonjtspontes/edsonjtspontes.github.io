@@ -1,0 +1,462 @@
+{
+  "home_assistant": {
+    "installation_type": "Home Assistant OS",
+    "version": "2026.2.1",
+    "dev": false,
+    "hassio": true,
+    "virtualenv": false,
+    "python_version": "3.13.11",
+    "docker": true,
+    "arch": "aarch64",
+    "timezone": "America/Edmonton",
+    "os_name": "Linux",
+    "os_version": "6.12.47-haos-raspi",
+    "container_arch": "aarch64",
+    "supervisor": "2026.02.1",
+    "host_os": "Home Assistant OS 17.0",
+    "docker_version": "29.1.3",
+    "chassis": "embedded",
+    "run_as_root": true
+  },
+  "custom_components": {},
+  "integration_manifest": {
+    "domain": "tuya",
+    "name": "Tuya",
+    "codeowners": [
+      "Tuya",
+      "zlinoliver"
+    ],
+    "config_flow": true,
+    "dependencies": [
+      "ffmpeg"
+    ],
+    "dhcp": [
+      {
+        "macaddress": "105A17*"
+      },
+      {
+        "macaddress": "10D561*"
+      },
+      {
+        "macaddress": "1869D8*"
+      },
+      {
+        "macaddress": "381F8D*"
+      },
+      {
+        "macaddress": "508A06*"
+      },
+      {
+        "macaddress": "68572D*"
+      },
+      {
+        "macaddress": "708976*"
+      },
+      {
+        "macaddress": "7CF666*"
+      },
+      {
+        "macaddress": "84E342*"
+      },
+      {
+        "macaddress": "D4A651*"
+      },
+      {
+        "macaddress": "D81F12*"
+      }
+    ],
+    "documentation": "https://www.home-assistant.io/integrations/tuya",
+    "integration_type": "hub",
+    "iot_class": "cloud_push",
+    "loggers": [
+      "tuya_sharing"
+    ],
+    "requirements": [
+      "tuya-device-sharing-sdk==0.2.8"
+    ],
+    "is_built_in": true,
+    "overwrites_built_in": false
+  },
+  "setup_times": {
+    "null": {
+      "setup": 6.805406883358955e-05
+    },
+    "01KFT1CA6KKWHKEM6VJPBYVV74": {
+      "wait_import_platforms": -0.9152677609818056,
+      "wait_base_component": -0.005083995987661183,
+      "config_entry_setup": 6.750144956982695
+    },
+    "01KFT0RG2FH3RBZ93AAZQ4E179": {
+      "wait_import_platforms": -0.9913624279433861,
+      "config_entry_setup": 6.7112781760515645
+    }
+  },
+  "data": {
+    "endpoint": "https://apigw.tuyaus.com",
+    "terminal_id": "1769326002216bM8gv4",
+    "mqtt_connected": true,
+    "disabled_by": null,
+    "disabled_polling": false,
+    "id": "ebcbafdcb2f797897doejk",
+    "name": "Lumin\u00e1ria do Quarto",
+    "category": "dj",
+    "product_id": "rrr2qqdl5o3nur7r",
+    "product_name": "A\u00b9\u2079 - Color",
+    "online": true,
+    "sub": false,
+    "time_zone": "-06:00",
+    "active_time": "2024-09-17T03:54:35+00:00",
+    "create_time": "2024-09-17T03:54:35+00:00",
+    "update_time": "2024-09-17T03:54:35+00:00",
+    "function": {
+      "switch_led": {
+        "type": "Boolean",
+        "value": "{}"
+      },
+      "work_mode": {
+        "type": "Enum",
+        "value": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}"
+      },
+      "bright_value_v2": {
+        "type": "Integer",
+        "value": "{\"min\":10,\"max\":1000,\"scale\":0,\"step\":1}"
+      },
+      "temp_value_v2": {
+        "type": "Integer",
+        "value": "{\"min\":0,\"max\":1000,\"scale\":0,\"step\":1}"
+      },
+      "colour_data_v2": {
+        "type": "Json",
+        "value": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}"
+      },
+      "scene_data_v2": {
+        "type": "Json",
+        "value": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}"
+      },
+      "countdown_1": {
+        "type": "Integer",
+        "value": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"scale\":0,\"step\":1}"
+      },
+      "control_data": {
+        "type": "Json",
+        "value": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}"
+      },
+      "rhythm_mode": {
+        "type": "Raw",
+        "value": "{\"maxlen\":255}"
+      },
+      "sleep_mode": {
+        "type": "Raw",
+        "value": "{\"maxlen\":255}"
+      },
+      "wakeup_mode": {
+        "type": "Raw",
+        "value": "{\"maxlen\":255}"
+      },
+      "power_memory": {
+        "type": "Raw",
+        "value": "{}"
+      },
+      "do_not_disturb": {
+        "type": "Boolean",
+        "value": "{}"
+      },
+      "random_timing": {
+        "type": "Raw",
+        "value": "{}"
+      }
+    },
+    "status_range": {
+      "switch_led": {
+        "type": "Boolean",
+        "value": "{}",
+        "report_type": null
+      },
+      "work_mode": {
+        "type": "Enum",
+        "value": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}",
+        "report_type": null
+      },
+      "bright_value_v2": {
+        "type": "Integer",
+        "value": "{\"min\":10,\"max\":1000,\"scale\":0,\"step\":1}",
+        "report_type": null
+      },
+      "temp_value_v2": {
+        "type": "Integer",
+        "value": "{\"min\":0,\"max\":1000,\"scale\":0,\"step\":1}",
+        "report_type": null
+      },
+      "colour_data_v2": {
+        "type": "Json",
+        "value": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
+        "report_type": null
+      },
+      "scene_data_v2": {
+        "type": "Json",
+        "value": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}",
+        "report_type": null
+      },
+      "countdown_1": {
+        "type": "Integer",
+        "value": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"scale\":0,\"step\":1}",
+        "report_type": null
+      },
+      "control_data": {
+        "type": "Json",
+        "value": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+        "report_type": null
+      },
+      "rhythm_mode": {
+        "type": "Raw",
+        "value": "{\"maxlen\":\"255\"}",
+        "report_type": null
+      },
+      "sleep_mode": {
+        "type": "Raw",
+        "value": "{\"maxlen\":\"255\"}",
+        "report_type": null
+      },
+      "wakeup_mode": {
+        "type": "Raw",
+        "value": "{\"maxlen\":\"255\"}",
+        "report_type": null
+      },
+      "power_memory": {
+        "type": "Raw",
+        "value": "{}",
+        "report_type": null
+      },
+      "do_not_disturb": {
+        "type": "Boolean",
+        "value": "{}",
+        "report_type": null
+      },
+      "random_timing": {
+        "type": "Raw",
+        "value": "{}",
+        "report_type": null
+      }
+    },
+    "status": {
+      "switch_led": false,
+      "work_mode": "white",
+      "bright_value_v2": 406,
+      "temp_value_v2": 620,
+      "colour_data_v2": "{\"h\": 168, \"s\": 1000, \"v\": 882}",
+      "scene_data_v2": "{\"scene_num\":1,\"scene_units\":[{\"bright\":200,\"h\":0,\"s\":0,\"temperature\":0,\"unit_change_mode\":\"static\",\"unit_gradient_duration\":13,\"unit_switch_duration\":14,\"v\":0}]}",
+      "countdown_1": 0,
+      "control_data": "",
+      "rhythm_mode": "AAAAAAA=",
+      "sleep_mode": "AAA=",
+      "wakeup_mode": "AAA=",
+      "power_memory": "AAEAAAPoA+gD6AEL",
+      "do_not_disturb": false,
+      "random_timing": "AAAA"
+    },
+    "home_assistant": {
+      "name": "Lumin\u00e1ria do Quarto",
+      "name_by_user": null,
+      "disabled": false,
+      "disabled_by": null,
+      "entities": [
+        {
+          "disabled": false,
+          "disabled_by": null,
+          "entity_category": null,
+          "device_class": null,
+          "original_device_class": null,
+          "icon": null,
+          "original_icon": null,
+          "unit_of_measurement": null,
+          "state": {
+            "entity_id": "light.luminaria_do_quarto",
+            "state": "off",
+            "attributes": {
+              "min_color_temp_kelvin": 2000,
+              "max_color_temp_kelvin": 6500,
+              "min_mireds": 153,
+              "max_mireds": 500,
+              "supported_color_modes": [
+                "color_temp",
+                "hs"
+              ],
+              "color_mode": null,
+              "brightness": null,
+              "color_temp_kelvin": null,
+              "color_temp": null,
+              "hs_color": null,
+              "rgb_color": null,
+              "xy_color": null,
+              "friendly_name": "Lumin\u00e1ria do Quarto",
+              "supported_features": 0
+            },
+            "last_changed": "2026-02-14T19:18:56.860942+00:00",
+            "last_reported": "2026-02-14T19:18:57.811169+00:00",
+            "last_updated": "2026-02-14T19:18:56.860942+00:00"
+          }
+        }
+      ]
+    },
+    "set_up": true,
+    "support_local": true,
+    "local_strategy": {
+      "20": {
+        "value_convert": "default",
+        "status_code": "switch_led",
+        "config_item": {
+          "statusFormat": "{\"switch_led\":\"$\"}",
+          "valueDesc": "{}",
+          "valueType": "Boolean",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "21": {
+        "value_convert": "default",
+        "status_code": "work_mode",
+        "config_item": {
+          "statusFormat": "{\"work_mode\":\"$\"}",
+          "valueDesc": "{\"range\":[\"white\",\"colour\",\"scene\",\"music\"]}",
+          "valueType": "Enum",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "22": {
+        "value_convert": "default",
+        "status_code": "bright_value_v2",
+        "config_item": {
+          "statusFormat": "{\"bright_value_v2\":\"$\"}",
+          "valueDesc": "{\"min\":10,\"max\":1000,\"scale\":0,\"step\":1}",
+          "valueType": "Integer",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "23": {
+        "value_convert": "default",
+        "status_code": "temp_value_v2",
+        "config_item": {
+          "statusFormat": "{\"temp_value_v2\":\"$\"}",
+          "valueDesc": "{\"min\":0,\"max\":1000,\"scale\":0,\"step\":1}",
+          "valueType": "Integer",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "24": {
+        "value_convert": "dj_v2_color_alg",
+        "status_code": "colour_data_v2",
+        "config_item": {
+          "statusFormat": "{\"colour_data_v2\":\"$\"}",
+          "valueDesc": "{\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}",
+          "valueType": "Json",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "25": {
+        "value_convert": "dj_v2_scene_alg",
+        "status_code": "scene_data_v2",
+        "config_item": {
+          "statusFormat": "{\"scene_data_v2\":\"$\"}",
+          "valueDesc": "{\"scene_num\":{\"min\":1,\"scale\":0,\"max\":8,\"step\":1},\"scene_units\": {\"unit_change_mode\":{\"range\":[\"static\",\"jump\",\"gradient\"]},\"unit_switch_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"unit_gradient_duration\":{\"min\":0,\"scale\":0,\"max\":100,\"step\":1},\"bright\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"temperature\":{\"min\":0,\"scale\":0,\"max\":1000,\"step\":1},\"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}}}",
+          "valueType": "Json",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "26": {
+        "value_convert": "default",
+        "status_code": "countdown_1",
+        "config_item": {
+          "statusFormat": "{\"countdown_1\":\"$\"}",
+          "valueDesc": "{\"unit\":\"s\",\"min\":0,\"max\":86400,\"scale\":0,\"step\":1}",
+          "valueType": "Integer",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "28": {
+        "value_convert": "dj_v2_contr_alg",
+        "status_code": "control_data",
+        "config_item": {
+          "statusFormat": "{\"control_data\":\"$\"}",
+          "valueDesc": "{\"change_mode\":{\"range\":[\"direct\",\"gradient\"]}, \"bright\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"temperature\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":1000,\"step\":1}, \"h\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":360,\"step\":1},\"s\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1},\"v\":{\"min\":0,\"scale\":0,\"unit\":\"\",\"max\":255,\"step\":1}}",
+          "valueType": "Json",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "30": {
+        "value_convert": "default",
+        "status_code": "rhythm_mode",
+        "config_item": {
+          "statusFormat": "{\"rhythm_mode\":\"$\"}",
+          "valueDesc": "{\"maxlen\":\"255\"}",
+          "valueType": "Raw",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "31": {
+        "value_convert": "default",
+        "status_code": "sleep_mode",
+        "config_item": {
+          "statusFormat": "{\"sleep_mode\":\"$\"}",
+          "valueDesc": "{\"maxlen\":\"255\"}",
+          "valueType": "Raw",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "32": {
+        "value_convert": "default",
+        "status_code": "wakeup_mode",
+        "config_item": {
+          "statusFormat": "{\"wakeup_mode\":\"$\"}",
+          "valueDesc": "{\"maxlen\":\"255\"}",
+          "valueType": "Raw",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "33": {
+        "value_convert": "default",
+        "status_code": "power_memory",
+        "config_item": {
+          "statusFormat": "{\"power_memory\":\"$\"}",
+          "valueDesc": "{}",
+          "valueType": "Raw",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "34": {
+        "value_convert": "default",
+        "status_code": "do_not_disturb",
+        "config_item": {
+          "statusFormat": "{\"do_not_disturb\":\"$\"}",
+          "valueDesc": "{}",
+          "valueType": "Boolean",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      },
+      "210": {
+        "value_convert": "default",
+        "status_code": "random_timing",
+        "config_item": {
+          "statusFormat": "{\"random_timing\":\"$\"}",
+          "valueDesc": "{}",
+          "valueType": "Raw",
+          "enumMappingMap": {},
+          "pid": "rrr2qqdl5o3nur7r"
+        }
+      }
+    },
+    "warnings": null
+  },
+  "issues": []
+}

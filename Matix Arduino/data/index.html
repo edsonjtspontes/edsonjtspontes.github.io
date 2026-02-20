@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix IoT V9.4</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <h1>IOT MATRIX V9.4</h1>
+
+        <!-- CLOCK STATION -->
+        <div class="card">
+            <h2>Clock Station</h2>
+            <div style="display:flex; gap:10px;">
+                <button onclick="setEffect(11)"
+                    style="flex:1; background:linear-gradient(135deg,#ec4899,#8b5cf6); padding:15px;">⏰ SHOW
+                    CLOCK</button>
+            </div>
+
+            <div style="margin-top:15px;">
+                <label style="font-size:0.8rem; color:#cbd5e1;">Settings</label>
+                <select id="timezoneSelect" onchange="updateClockSettings()">
+                    <optgroup label="Canada">
+                        <option value="-7">🇨🇦 Calgary (-7)</option>
+                        <option value="-6">🇨🇦 Winnipeg (-6)</option>
+                        <option value="-5">🇨🇦 Toronto (-5)</option>
+                        <option value="-8">🇨🇦 Vancouver (-8)</option>
+                        <option value="-4">🇨🇦 Halifax (-4)</option>
+                        <option value="-3.5">🇨🇦 St. John's (-3.5)</option>
+                    </optgroup>
+                    <optgroup label="Brazil">
+                        <option value="-3">🇧🇷 Brasilia (-3)</option>
+                        <option value="-4">🇧🇷 Manaus (-4)</option>
+                    </optgroup>
+                    <optgroup label="World">
+                        <option value="0">🇬🇧 London</option>
+                        <option value="-5">🇺🇸 NYC</option>
+                        <option value="9">🇯🇵 Tokyo</option>
+                    </optgroup>
+                </select>
+                <select id="clockStyle" onchange="updateClockSettings()">
+                    <option value="0">Flash Sequence</option>
+                    <option value="1">Scroll Left</option>
+                    <option value="2">Scroll Up</option>
+                </select>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                    <div class="toggle-row">
+                        <span style="font-size:0.8rem">12h AM/PM</span>
+                        <input type="checkbox" id="formatToggle" onchange="updateClockSettings()"
+                            style="width:20px; height:20px;">
+                    </div>
+                    <div class="toggle-row">
+                        <span style="font-size:0.8rem">Show Day</span>
+                        <input type="checkbox" id="weekdayToggle" onchange="updateClockSettings()"
+                            style="width:20px; height:20px;">
+                    </div>
+                </div>
+
+                <div
+                    style="display:flex; gap:10px; background:#0f172a; padding:10px; border-radius:8px; border:1px solid #334155;">
+                    <div style="flex:1; text-align:center;">
+                        <input type="color" id="cColor1" value="#00ffff"
+                            style="width:100%; height:35px; border:none; border-radius:4px;"
+                            onchange="updateClockSettings()">
+                    </div>
+                    <div style="flex:1; text-align:center;">
+                        <input type="color" id="cColor2" value="#ff00ff"
+                            style="width:100%; height:35px; border:none; border-radius:4px;"
+                            onchange="updateClockSettings()">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- EFFECTS -->
+        <div class="card">
+            <h2>Visual Effects</h2>
+            <button onclick="toggleAuto()" style="width:100%; margin-bottom:10px;"><span>🔄</span> Auto Cycle</button>
+            <div class="btn-grid">
+                <button onclick="setEffect(0)"><span>🌈</span><br>Rainbow</button>
+                <button onclick="setEffect(1)"><span>🔥</span><br>Fire</button>
+                <button onclick="setEffect(2)"><span>🌌</span><br>Plasma</button>
+                <button onclick="setEffect(4)"><span>🌊</span><br>Wave</button>
+                <button onclick="setEffect(15)"><span>🌀</span><br>Spiral</button>
+                <button onclick="setEffect(6)"><span>✨</span><br>Sparkle</button>
+                <button onclick="setEffect(13)"><span>🌧️</span><br>Rain</button>
+                <button onclick="setEffect(14)"><span>🕶️</span><br>Scanner</button>
+                <button onclick="setEffect(5)"><span>🟣</span><br>Fade</button>
+                <button onclick="setEffect(3)"><span>🎾</span><br>Bounce</button>
+                <button onclick="setEffect(12)"><span>🎲</span><br>Dice</button>
+                <button onclick="setEffect(7)"><span>❤️</span><br>Heart</button>
+            </div>
+            <br><input type="range" min="20" max="400" value="100" style="direction: rtl"
+                oninput="setSpeed(this.value)">
+        </div>
+
+        <!-- DISPLAY -->
+        <div class="card">
+            <h2>Display</h2>
+            <div class="rot-btn-group">
+                <button class="rot-btn" onclick="setRot(0)">⬆️</button>
+                <button class="rot-btn" onclick="setRot(1)">➡️</button>
+                <button class="rot-btn" onclick="setRot(2)">⬇️</button>
+                <button class="rot-btn" onclick="setRot(3)">⬅️</button>
+            </div>
+            <br><input type="range" min="5" max="255" value="50" oninput="setBrightness(this.value)">
+        </div>
+
+        <!-- SAVED ANIMATIONS -->
+        <div class="card" id="savedCard" style="display:none">
+            <h2>My Library</h2>
+            <div class="saved-list" id="savedList"></div>
+        </div>
+
+        <!-- PIXEL CREATOR -->
+        <div class="card">
+            <h2>Pixel Creator</h2>
+            <input type="text" id="animName" placeholder="Name">
+            <div class="pixel-grid" id="grid"></div>
+            <div style="display:flex; gap:5px; margin-bottom:10px;">
+                <input type="color" id="paintColor" value="#ff0000"
+                    style="height:40px; border:none; border-radius:6px; flex:1">
+                <button onclick="fillFrame()" style="flex:1">Fill</button>
+                <button onclick="clearFrame()" style="flex:1">Clear</button>
+            </div>
+            <div style="display:flex; gap:5px;">
+                <button onclick="addFrame()" style="flex:1; background:#475569">➕ Add</button>
+                <button onclick="playEditor()" style="flex:1; background:var(--primary)">▶️ Check</button>
+                <button onclick="saveAnim()" style="flex:1; background:var(--success)">💾 Save</button>
+            </div>
+            <div class="frame-bar" id="frameBar"></div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

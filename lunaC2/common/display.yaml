@@ -1,0 +1,98 @@
+spi:
+  clk_pin: GPIO12
+  mosi_pin: GPIO11
+
+display:
+  - platform: st7789v
+    id: my_display
+    model: Custom
+    height: 320
+    width: 170
+    offset_height: 35
+    offset_width: 0
+    cs_pin: GPIO10
+    dc_pin: GPIO9
+    reset_pin: GPIO48
+    rotation: 270
+
+font:
+  - file: "gfonts://Roboto"
+    id: roboto_16
+    size: 16
+  - file: "gfonts://Roboto"
+    id: roboto_24
+    size: 24
+
+lvgl:
+  id: my_lvgl
+  buffer_size: "50%"
+  displays: 
+    - my_display
+
+  style_definitions:
+    - id: style_scr
+      bg_color: 0x000000
+    - id: style_header
+      bg_color: 0x1A1A1A
+      text_color: 0xFFFFFF
+      text_font: roboto_16
+      border_width: 1
+      border_side: BOTTOM
+      border_color: 0x444444
+    - id: style_item_box
+      bg_color: 0x111111
+      border_width: 1
+      border_color: 0x333333
+      radius: 4
+    - id: style_item_box_focused
+      border_width: 3
+      border_color: 0xFFFF00
+    - id: style_bar_indic
+      bg_color: 0xFFFF00
+
+  pages:
+    - id: main_nav_page
+      widgets:
+        - tileview:
+            id: main_tileview
+            tiles:
+              - id: tile_0
+                column: 0
+                row: 0
+                widgets:
+                  - label: { text: "MENU LUNA", styles: style_header, width: 100%, height: 25, align: TOP_MID }
+                  - obj: { id: item_0, y: 35, width: 95%, height: 45, align: TOP_MID, styles: style_item_box, widgets: [{label: {id: lb_0, text: "Carregando...", align: LEFT_MID, x: 10}}] }
+                  - obj: { id: item_1, y: 85, width: 95%, height: 45, align: TOP_MID, styles: style_item_box, widgets: [{label: {id: lb_1, text: "Carregando...", align: LEFT_MID, x: 10}}] }
+                  - obj: { id: item_2, y: 135, width: 95%, height: 45, align: TOP_MID, styles: style_item_box, widgets: [{label: {id: lb_2, text: "Carregando...", align: LEFT_MID, x: 10}}] }
+              - id: tile_1
+                column: 1
+                row: 0
+                widgets:
+                  - label: { text: "SALA", styles: style_header, width: 100%, height: 25, align: TOP_MID }
+                  - obj: { id: item_3, y: 35, width: 95%, height: 45, align: TOP_MID, styles: style_item_box, widgets: [{label: {id: lb_3, text: "Carregando...", align: LEFT_MID, x: 10}}] }
+                  - obj: { id: item_4, y: 85, width: 95%, height: 45, align: TOP_MID, styles: style_item_box, widgets: [{label: {id: lb_4, text: "Carregando...", align: LEFT_MID, x: 10}}] }
+                  - obj: { id: item_5, y: 135, width: 95%, height: 45, align: TOP_MID, styles: style_item_box, widgets: [{label: {id: lb_5, text: "Carregando...", align: LEFT_MID, x: 10}}] }
+
+    - id: control_page
+      widgets:
+        - label: { id: ctrl_title, text: "CONTROLE", styles: style_header, width: 100%, height: 30, align: TOP_MID }
+        - bar: { id: ctrl_bar, y: 70, width: 80%, height: 20, align: CENTER, indicator: { styles: style_bar_indic } }
+        - label: { id: ctrl_status, text: "---", y: 100, align: CENTER, text_font: roboto_16 }
+        - label: { id: ctrl_mode_label, text: "MODO: BRILHO", y: 130, align: CENTER, text_font: roboto_16 }
+
+script:
+  - id: script_update_ui
+    then:
+      - lambda: |-
+          int idx = id(selected_index);
+          int mode = id(control_sub_mode);
+          lv_obj_t* items[] = {id(item_0), id(item_1), id(item_2), id(item_3), id(item_4), id(item_5)};
+          for(int i=0; i<6; i++) {
+            if(i == idx) lv_obj_add_style(items[i], id(style_item_box_focused), 0);
+            else lv_obj_remove_style(items[i], id(style_item_box_focused), 0);
+          }
+          lv_obj_set_tile_id(id(main_tileview), (idx <= 2 ? 0 : 1), 0, LV_ANIM_ON);
+          lv_label_set_text(id(ctrl_mode_label), (mode==0?"MODO: BRILHO":(mode==1?"MODO: COR":"MODO: BRANCO")));
+          id(luna_selected_index).publish_state(idx);
+          id(luna_active_mode).publish_state(mode);
+          id(luna_encoder_sensor).publish_state(id(brightness_val));

@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yocto PI Sensor | Edson Pontes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --bg: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --border: #334155;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        .navbar {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .back-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .back-link:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(circle at top, #1e1b4b, var(--bg));
+            padding: 4rem 2rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--accent);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Technical Sections */
+        .tech-section {
+            margin-bottom: 5rem;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .card h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        ul,
+        ol {
+            margin-left: 1.5rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Code/Terminal */
+        .code-block {
+            background: #0b1120;
+            padding: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #e2e8f0;
+            margin-top: 1rem;
+        }
+
+        .code-header-label {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .comment {
+            color: #5c6370;
+        }
+
+        .keyword {
+            color: #c678dd;
+        }
+
+        .string {
+            color: #98c379;
+        }
+
+        .cmd {
+            color: #61afef;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar"
+        style="padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; width: 100%;">
+        <a href="index.html#projects" class="back-link"
+            style="color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+            ← Back to Portfolio
+        </a>
+        <span style="font-weight: 600; color: var(--text-main);">Yocto PI Sensor</span>
+    </nav>
+
+    <section class="hero">
+        <div style="max-width: 800px;">
+            <span class="badge">EMBEDDED LINUX</span>
+            <h1>Yocto IoT<br>Sensor Layer</h1>
+            <p style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto;">
+                Automated generation of custom Embedded Linux distributions for Raspberry Pi Zero 2W.
+                Focusing on reproducibility, systemd integration, and automated provisioning.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <!-- 1. Captive Portal -->
+        <div class="tech-section">
+            <div class="section-header">
+                <h2>Captive Portal & AP Fallback</h2>
+                <p style="color: var(--text-muted);">Ensures headless field configuration without external peripherals.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card">
+                    <h4>Operational Flow</h4>
+                    <ol>
+                        <li><strong>Boot:</strong> System attempts connection using saved credentials.</li>
+                        <li><strong>Timeout:</strong> If no connection after 45s, <code>ap-fallback.service</code>
+                            triggers.</li>
+                        <li><strong>AP Mode:</strong> "Device-Setup" SSID is broadcasted.</li>
+                        <li><strong>Captive Portal:</strong> DNS redirection forces the config page to open.</li>
+                        <li><strong>Config:</strong> User enters new Wi-Fi credentials securely.</li>
+                        <li><strong>Restart:</strong> System reboots into Station Mode.</li>
+                    </ol>
+                </div>
+                <div class="card">
+                    <h4>Architecture Stack</h4>
+                    <ul>
+                        <li><strong>hostapd:</strong> Manages the SoftAP (Access Point).</li>
+                        <li><strong>dnsmasq:</strong> Handles DHCP and DNS spoofing for redirection.</li>
+                        <li><strong>nftables:</strong> Redirects HTTP traffic to the local web server.</li>
+                        <li><strong>Python Flask:</strong> Lightweight configuration interface.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <span class="code-header-label"># Debug Quick Commands</span>
+                <span class="cmd">journalctl</span> -u ap-fallback -b<br>
+                <span class="cmd">systemctl</span> status hostapd dnsmasq<br>
+                <span class="cmd">ip</span> a && <span class="cmd">iw</span> dev
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 1.5rem; font-style: italic;">
+                This implementation focuses on reliable field provisioning and network configuration workflows.
+                RF performance tuning and regulatory-level optimization are intentionally outside the scope of this
+                project.
+            </p>
+        </div>
+
+        <!-- 2. Provisioning -->
+        <div class="tech-section">
+            <div class="section-header">
+                <h2>Automated Provisioning</h2>
+                <p style="color: var(--text-muted);">"First-boot" logic to standardize device identity and
+                    configuration.</p>
+            </div>
+
+            <div class="card" style="margin-bottom: 1.5rem;">
+                <h4>Implementation Strategy</h4>
+                <p style="color: var(--text-muted); margin-bottom: 1rem;">
+                    A One-Shot systemd service runs exclusively on the very first boot to perform unique setup tasks:
+                </p>
+                <ul>
+                    <li>Generating unique Hostname/ID based on hardware MAC.</li>
+                    <li>Triggering root filesystem expansion when applicable.</li>
+                    <li>Initializing secure keys and user permissions.</li>
+                    <li>Creating a sentinel file <code>/var/lib/provisioned</code> to prevent re-execution.</li>
+                </ul>
+            </div>
+
+            <div class="code-block">
+                <span class="code-header-label">/lib/systemd/system/first-boot.service</span>
+                [Unit]<br>
+                Description=First Boot Provisioning<br>
+                After=network.target<br>
+                ConditionPathExists=!/var/lib/provisioned<br>
+                <br>
+                [Service]<br>
+                Type=oneshot<br>
+                ExecStart=/usr/libexec/device/provision.sh<br>
+                RemainAfterExit=yes<br>
+                <br>
+                [Install]<br>
+                WantedBy=multi-user.target
+            </div>
+        </div>
+
+        <!-- 3. Sensor App & Yocto Image -->
+        <div class="tech-section">
+            <div class="section-header">
+                <h2>Sensor Application & Image</h2>
+                <p style="color: var(--text-muted);">Minimalist runtime environment focused on reliability and data
+                    integrity.</p>
+            </div>
+
+            <div class="grid-2" style="margin-bottom: 2rem;">
+                <div class="card">
+                    <h4>Sensor App</h4>
+                    <ul>
+                        <li><strong>Interface:</strong> I2C environmental sensor (e.g., BME280).</li>
+                        <li><strong>Polling:</strong> 10s interval with fault tolerance.</li>
+                        <li><strong>Transport:</strong> Publishes JSON telemetry to MQTT broker
+                            (<code>sensors/{id}/data</code>).</li>
+                        <li><strong>Lifecycle:</strong> Managed by systemd with <code>Restart=always</code>.</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Yocto Image Contents</h4>
+                    <ul>
+                        <li><strong>Core:</strong> systemd, python3-core</li>
+                        <li><strong>Connectivity:</strong> hostapd, dnsmasq, wpa_supplicant</li>
+                        <li><strong>App Deps:</strong> python3-smbus, python3-paho-mqtt</li>
+                        <li><strong>Hardware:</strong> I2C enabled via device tree overlay (pi-zero-2w).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <span class="code-header-label">/lib/systemd/system/sensor-app.service</span>
+                [Unit]<br>
+                Description=IoT Sensor Service<br>
+                After=network-online.target<br>
+                Wants=network-online.target<br>
+                <br>
+                [Service]<br>
+                ExecStart=/usr/bin/sensor-app<br>
+                Restart=always<br>
+                RestartSec=3<br>
+                <br>
+                [Install]<br>
+                WantedBy=multi-user.target
+            </div>
+        </div>
+
+        <!-- 4. Layer Structure & Packaging -->
+        <div class="tech-section">
+            <div class="section-header">
+                <h2>Meta Layer Structure</h2>
+                <p style="color: var(--text-muted);">
+                    Professional packaging standard. Code logic is separated from build configuration in
+                    <code>meta-sensor-layer</code>.
+                </p>
+            </div>
+
+            <div class="grid-2">
+                <div class="card" style="font-family: 'Fira Code', monospace; font-size: 0.9rem;">
+                    meta-sensor-layer/<br>
+                    ├── conf/<br>
+                    │ └── layer.conf<br>
+                    ├── recipes-core/<br>
+                    │ └── images/<br>
+                    │ └── sensor-image.bb<br>
+                    └── recipes-apps/<br>
+                    └── sensor-app/<br>
+                    ├── sensor-app.bb<br>
+                    └── files/<br>
+                    ├── sensor-app.service<br>
+                    ├── sensor_main.py<br>
+                    └── provision.sh
+                </div>
+                <div class="card">
+                    <h4>Validation Checklist</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">
+                        How we ensure release quality:
+                    </p>
+                    <ul>
+                        <li><strong>Build:</strong> <code>bitbake sensor-image</code> completes clean.</li>
+                        <li><strong>Flash:</strong> Boot on Pi Zero 2W.</li>
+                        <li><strong>Network:</strong> Verify AP mode appears if Wi-Fi absent.</li>
+                        <li><strong>Telemetry:</strong> Verify JSON payload on MQTT topic.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Recipe Detail (Preserved from previous version) -->
+        <div class="tech-section">
+            <div class="section-header">
+                <h2>Recipe Definition</h2>
+                <p style="color: var(--text-muted);">Production-ready BitBake recipe leveraging systemd classes.</p>
+            </div>
+            <div class="code-block">
+                <span class="code-header-label">recipes-apps/sensor-app/sensor-app.bb</span>
+                <span class="keyword">SUMMARY</span> = <span class="string">"Python IoT Sensor Application"</span><br>
+                <span class="keyword">LICENSE</span> = <span class="string">"MIT"</span><br>
+                <br>
+                <span class="keyword">SRC_URI</span> = <span class="string">"file://sensor_main.py \<br>
+                    file://sensor-app.service"</span><br>
+                <br>
+                <span class="keyword">inherit</span> systemd<br>
+                <br>
+                <span class="keyword">RDEPENDS:${PN}</span> = <span class="string">"python3-core python3-smbus
+                    python3-paho-mqtt"</span><br>
+                <span class="keyword">SYSTEMD_SERVICE:${PN}</span> = <span
+                    class="string">"sensor-app.service"</span><br>
+                <br>
+                <span class="keyword">do_install()</span> {<br>
+                install -d ${D}${bindir}<br>
+                install -m 0755 ${WORKDIR}/sensor_main.py ${D}${bindir}/sensor-app<br>
+                <br>
+                install -d ${D}${systemd_system_unitdir}<br>
+                install -m 0644 ${WORKDIR}/sensor-app.service ${D}${systemd_system_unitdir}<br>
+                }
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 2rem; border-top: 1px solid var(--border); color: var(--text-muted);">
+        <p>&copy; 2026 Embedded Linux / Yocto Case Study</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix IoT Display | Portfolio</title>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #ec4899;
+            --bg: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top right, #1e1b4b, var(--bg));
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background:
+                linear-gradient(45deg, transparent 48%, rgba(99, 102, 241, 0.1) 50%, transparent 52%),
+                linear-gradient(-45deg, transparent 48%, rgba(236, 72, 153, 0.1) 50%, transparent 52%);
+            background-size: 30px 30px;
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--accent);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 99px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- SKILLS GRID --- */
+        .skills-section {
+            padding: 5rem 2rem;
+            background: #0b1120;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--text-main);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid #334155;
+            border-radius: 16px;
+            padding: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .skill-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .skill-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-main);
+        }
+
+        .skill-list {
+            list-style: none;
+        }
+
+        .skill-list li {
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .skill-list li::before {
+            content: '▹';
+            color: var(--primary);
+        }
+
+        /* --- DEMO SECTION --- */
+        .demo-section {
+            padding: 5rem 2rem;
+            background: var(--bg);
+        }
+
+        .demo-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .demo-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .demo-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .demo-text p {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* MOCKUP DEVICE */
+        .phone-mockup {
+            flex: 0 0 320px;
+            height: 640px;
+            background: #000;
+            border-radius: 40px;
+            border: 8px solid #333;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            margin: 0 auto;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: #0f172a;
+            overflow-y: auto;
+            padding: 15px;
+            /* Scrollbar hiding */
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .phone-screen::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* EMBEDDED APP STYLES (Scoped) */
+        .app-btn-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .app-btn {
+            background: #334155;
+            color: white;
+            border: none;
+            padding: 15px 5px;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: background 0.2s;
+        }
+
+        .app-btn:active {
+            background: var(--primary);
+            transform: scale(0.95);
+        }
+
+        .app-card {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #334155;
+        }
+
+        .app-h2 {
+            font-size: 0.75rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        /* --- MEDIA GALLERY --- */
+        .gallery-section {
+            padding: 5rem 2rem;
+            background: #0b1120;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .media-placeholder {
+            background: #1e293b;
+            aspect-ratio: 16/9;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #475569;
+            color: #475569;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .media-placeholder::after {
+            content: 'Launch Video / Image';
+            z-index: 10;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .demo-container {
+                flex-direction: column-reverse;
+            }
+
+            .phone-mockup {
+                width: 100%;
+                max-width: 340px;
+                height: 600px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">IOT PROJECT</span>
+            <h1>Matrix LED<br>Smart Controller</h1>
+            <p>
+                A high-performance IoT device powered by ESP8266 C++ containing a custom-built non-blocking
+                web server and REST API. Features an 8x8 RGB architecture with 12+ real-time animations,
+                <strong>3D printed enclosure</strong>, and a <strong>fully configurable smart clock</strong>.
+            </p>
+        </div>
+    </section>
+
+    <!-- DEMO / INTERACTIVE -->
+    <section class="demo-section">
+        <div class="demo-container">
+            <div class="demo-text">
+                <h2>Interactive Web Interface</h2>
+                <p>
+                    The controller serves a responsive Single Page Application (SPA) stored in the microcontroller's
+                    filesystem (LittleFS).
+                </p>
+                <p>
+                    Try the interactive mockup on the right. This is an exact replica of the interface generated
+                    by the device. It demonstrates the focus on <strong>UX/UI design</strong>,
+                    <strong>colour theory</strong>, and <strong>responsive layout</strong>.
+                </p>
+                <div style="margin-top: 2rem;">
+                    <div style="display:flex; gap: 1rem; margin-bottom: 1rem;">
+                        <div
+                            style="width: 40px; height: 40px; background: #334155; border-radius: 8px; display:flex; align-items:center; justify-content:center;">
+                            🚀</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Fast Response</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Asynchronous web server ensures
+                                immediate feedback.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap: 1rem; margin-bottom: 1rem;">
+                        <div
+                            style="width: 40px; height: 40px; background: #334155; border-radius: 8px; display:flex; align-items:center; justify-content:center;">
+                            ⏰</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Live Clock System</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Fully configurable timezones, 12/24h
+                                formats, and scrolling options.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap: 1rem;">
+                        <div
+                            style="width: 40px; height: 40px; background: #334155; border-radius: 8px; display:flex; align-items:center; justify-content:center;">
+                            🎨</div>
+                        <div>
+                            <h4 style="margin-bottom:0.25rem;">Custom Art Tool</h4>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Built-in pixel art editor with JSON
+                                persistence.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHONE MOCKUP -->
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <!-- Embedded Interface Replica -->
+                    <div style="text-align:center; margin-bottom:20px;">
+                        <h3 style="color:#38bdf8; font-weight:800; margin-top:20px;">IOT MATRIX V9.4</h3>
+                    </div>
+
+                    <div class="app-card">
+                        <div class="app-h2">Visual Effects</div>
+                        <button class="app-btn" style="width:100%; margin-bottom:10px;"><span>🔄</span> Auto
+                            Cycle</button>
+                        <div class="app-btn-grid">
+                            <button class="app-btn"><span>🌈</span>Rainbow</button>
+                            <button class="app-btn"><span>🔥</span>Fire</button>
+                            <button class="app-btn"><span>🌌</span>Plasma</button>
+                            <button class="app-btn"><span>🌊</span>Wave</button>
+                            <button class="app-btn"><span>🌀</span>Spiral</button>
+                            <button class="app-btn"><span>✨</span>Sparkle</button>
+                            <button class="app-btn"><span>🌧️</span>Rain</button>
+                            <button class="app-btn"><span>🕶️</span>Scanner</button>
+                            <button class="app-btn"><span>🎲</span>Dice</button>
+                        </div>
+                        <div
+                            style="display:flex; align-items:center; justify-content:space-between; color:#94a3b8; font-size:0.8rem; margin-top:10px;">
+                            <span>Speed</span>
+                            <div
+                                style="width:60%; height:4px; background:#334155; border-radius:2px; position:relative;">
+                                <div style="width:50%; height:100%; background:var(--primary); border-radius:2px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="app-card">
+                        <div class="app-h2">Clock Station</div>
+                        <button class="app-btn"
+                            style="width:100%; background:linear-gradient(135deg,#ec4899,#8b5cf6);">⏰ SHOW
+                            CLOCK</button>
+                    </div>
+
+                    <div class="app-card">
+                        <div class="app-h2">Pixel Creator</div>
+                        <div
+                            style="display:grid; grid-template-columns:repeat(8,1fr); gap:2px; background:#000; padding:4px; border-radius:8px; aspect-ratio:1; margin-bottom:10px;">
+                            <!-- Generating Grid Mockup -->
+                            <script>
+                                for (let i = 0; i < 64; i++) {
+                                    document.write(`<div style="background:${i % 9 == 0 ? '#ec4899' : '#111'}; border-radius:2px;"></div>`);
+                                }
+                            </script>
+                        </div>
+                        <div style="display:flex; gap:5px;">
+                            <button class="app-btn" style="flex:1; padding:10px;">Fill</button>
+                            <button class="app-btn"
+                                style="flex:1; padding:10px; background:var(--bg); border:1px solid #334155;">Clear</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="skills-section">
+        <h2 class="section-title">Technical Expertise</h2>
+        <div class="skills-grid">
+            <!-- Software Card -->
+            <div class="skill-card">
+                <span class="skill-icon">💻</span>
+                <h3 class="skill-title">Software & Firmware</h3>
+                <ul class="skill-list">
+                    <li>C++ (Embedded Systems)</li>
+                    <li>ESP8266 Asynchronous Web Server</li>
+                    <li>RESTful API Design</li>
+                    <li>LittleFS File Management</li>
+                    <li>Algorithms for 2D Matrix Rendering</li>
+                    <li>JSON Serialization/Deserialization</li>
+                </ul>
+            </div>
+
+            <!-- Web Tech Card -->
+            <div class="skill-card">
+                <span class="skill-icon">🌐</span>
+                <h3 class="skill-title">Front-End Development</h3>
+                <ul class="skill-list">
+                    <li>HTML5 & Modern CSS3</li>
+                    <li>Responsive Mobile-First Design</li>
+                    <li>Vanilla JavaScript (No Frameworks)</li>
+                    <li>Fetch API & Async/Await</li>
+                    <li>Dynamic DOM Manipulation</li>
+                    <li>Single Page Application (SPA) Architecture</li>
+                </ul>
+            </div>
+
+            <!-- Hardware Card -->
+            <div class="skill-card">
+                <span class="skill-icon">🔌</span>
+                <h3 class="skill-title">Hardware Engineering</h3>
+                <ul class="skill-list">
+                    <li>ESP8266 (WeMos D1 Mini)</li>
+                    <li>WS2812B Addressable LED Protocols</li>
+                    <li>Power Consumption Optimization</li>
+                    <li>5V Logic Levels & Current Management</li>
+                    <li>Circuit Prototyping</li>
+                    <li>Signal Timing Analysis</li>
+                </ul>
+            </div>
+
+            <!-- 3D Printing Card -->
+            <div class="skill-card">
+                <span class="skill-icon">🖨️</span>
+                <h3 class="skill-title">3D Design & Printing</h3>
+                <ul class="skill-list">
+                    <li>Custom Enclosure Design (CAD)</li>
+                    <li>Slicing & Optimization for PLA/PETG</li>
+                    <li>Snap-fit Tolerance Tuning</li>
+                    <li>Thermal Management Considerations</li>
+                    <li>Rapid Prototyping Iterations</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDIA GALLERY -->
+    <section class="gallery-section">
+        <h2 class="section-title">Project Gallery</h2>
+        <div class="gallery-grid">
+            <!-- Video 1: Design sem nome -->
+            <div class="media-item">
+                <video controls style="width:100%; border-radius:16px;">
+                    <!-- Encode URL spaces for safety -->
+                    <source src="Vídeo%20and%20Picture/Design%20sem%20nome.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p style="text-align:center; color:#94a3b8; margin-top:10px;">Project Overview</p>
+            </div>
+
+            <!-- Video 2: Time Lapse Topo -->
+            <div class="media-item">
+                <video controls style="width:100%; border-radius:16px;">
+                    <source src="Vídeo%20and%20Picture/Time%20Lapse%20matriz%20topo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p style="text-align:center; color:#94a3b8; margin-top:10px;">Assembly Timelapse (Top)</p>
+            </div>
+
+            <!-- Video 3: Time Lapse Fundo -->
+            <div class="media-item">
+                <video controls style="width:100%; border-radius:16px;">
+                    <source src="Vídeo%20and%20Picture/Time%20Lapse%20matriz%20fundo.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+                <p style="text-align:center; color:#94a3b8; margin-top:10px;">Assembly Timelapse (Back)</p>
+            </div>
+
+            <!-- Image: Matrix Photo -->
+            <div class="media-item">
+                <img src="Vídeo%20and%20Picture/Matriz_foto.jpg" alt="Matrix LED Hardware"
+                    style="width:100%; border-radius:16px;">
+                <p style="text-align:center; color:#94a3b8; margin-top:10px;">Hardware Implementation</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer style="text-align:center; padding: 2rem; color:#475569; font-size: 0.9rem;">
+        <p>&copy; 2026 Matrix IoT Project. Designed & Developed by Edson Tavares Pontes.</p>
+    </footer>
+
+</body>
+
+</html>

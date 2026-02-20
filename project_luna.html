@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luna Control | Edson Pontes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .code-block {
+            background: #1e293b;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #f8fafc;
+        }
+
+        .code-keyword {
+            color: #c678dd;
+        }
+
+        /* Purple */
+        .code-string {
+            color: #98c379;
+        }
+
+        /* Green */
+        .code-function {
+            color: #61afef;
+        }
+
+        /* Blue */
+        .code-property {
+            color: #d19a66;
+        }
+
+        /* Orange */
+        .code-comment {
+            color: #7f848e;
+        }
+
+        /* Gray */
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar"
+        style="padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); background: rgba(15, 23, 42, 0.9); backdrop-filter: blur(10px); position: sticky; top: 0; z-index: 1000; width: 100%;">
+        <a href="index.html#projects" class="back-link"
+            style="color: var(--text-muted); text-decoration: none; display: flex; align-items: center; gap: 0.5rem; font-weight: 500;">
+            ← Back to Portfolio
+        </a>
+        <span style="font-weight: 600; color: var(--text-main);">Luna Control</span>
+    </nav>
+
+    <!-- Project Hero (Image Background) -->
+    <section class="hero"
+        style="min-height: 70vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.98)), url('assets/media/luna/luna_control_opt.png') no-repeat center center/cover; padding: 4rem 2rem; position: relative;">
+        <div style="max-width: 800px; z-index: 2;">
+            <span class="badge"
+                style="display: inline-block; padding: 0.5rem 1rem; background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 99px; font-size: 0.875rem; font-weight: 600; margin-bottom: 1.5rem;">
+                PHYSICAL UI / HOME ASSISTANT CONTROLLER
+            </span>
+            <h1
+                style="font-size: 3.5rem; margin-bottom: 1rem; color: #fff; text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);">
+                Luna Control</h1>
+            <p
+                style="font-size: 1.25rem; color: var(--text-muted); max-width: 600px; margin: 0 auto; margin-bottom: 2rem;">
+                A sophisticated smart home interface controller built on the ESP32-S3 platform. Combines a 1.9-inch LCD
+                with a physical rotary encoder and LVGL graphics for tactile, low-latency control of Home Assistant
+                devices.
+            </p>
+            <div class="project-tech" style="justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                <span class="tech-pill" style="font-size: 1rem; padding: 0.5rem 1rem;">ESP32-S3</span>
+                <span class="tech-pill" style="font-size: 1rem; padding: 0.5rem 1rem;">LVGL 8.x</span>
+                <span class="tech-pill" style="font-size: 1rem; padding: 0.5rem 1rem;">ESPHome API</span>
+                <span class="tech-pill" style="font-size: 1rem; padding: 0.5rem 1rem;">C++ / YAML</span>
+            </div>
+        </div>
+    </section>
+
+    <main class="project-content-container">
+
+        <!-- Interface & Interaction (Hero Intro) -->
+        <section style="margin: 4rem 0; display: flex; flex-wrap: wrap; gap: 4rem; align-items: center;">
+            <div style="flex: 1; min-width: 300px;">
+                <h3 style="color: var(--primary); margin-bottom: 1rem; font-size: 2rem;">Tactile Interaction</h3>
+                <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 1.1rem;">
+                    The core philosophy behind Luna Control was restoring physical, tactile feedback to smart home
+                    systems. Relying solely on a smartphone app introduces friction when performing quick actions like
+                    dimming a light.
+                </p>
+                <p style="color: var(--text-muted); font-size: 1.1rem;">
+                    Navigation is driven by a precision rotary encoder (GPIO 40/41). Rotating the dial scrolls through
+                    an LVGL Tileview grid of rooms and devices, while clicking the encoder selects the context,
+                    instantly switching the UI from navigation mode to direct intensity control.
+                </p>
+            </div>
+            <div style="flex: 1; min-width: 300px;">
+                <img src="assets/media/luna/luna_control.png" alt="Luna Control Interface"
+                    style="width: 100%; border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+            </div>
+        </section>
+
+        <!-- Feature Grid -->
+        <section class="feature-grid">
+            <div class="feature-item">
+                <div class="feature-icon">⚡</div>
+                <div>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">ESP32-S3 Driven</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Leverages the dual-core processing power and
+                        expanded PSRAM of the S3 to render complex LVGL animations flawlessly alongside Wi-Fi stacks.
+                    </p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">🔄</div>
+                <div>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">Bi-directional Sync</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Uses native ESPHome API services to push
+                        immediate state changes to the display, bypassing MQTT lag for true real-time feedback.</p>
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📱</div>
+                <div>
+                    <h4 style="margin-bottom: 0.5rem; color: var(--text-main);">1.9" ST7789 Display</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Custom-configured offset and rotation logic
+                        to cleanly render a 320x170 graphical interface with custom fonts and styled widgets.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Deep Dive / Architecture -->
+        <section class="deep-dive" style="border-color: rgba(99,102,241,0.3);">
+            <h3 style="color: var(--primary);">System Architecture</h3>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">
+                Designing a graphical UI on a microcontroller that perfectly aligns with an evolving Home Assistant
+                instance required a split-architecture approach, separating the rendering pipeline from the network
+                logic.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem;">
+                <div>
+                    <h4 style="color: var(--text-main); margin-bottom: 1rem;">The Challenge</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">
+                        Microcontroller displays often suffer from ghosting or lag when refreshing complete frames,
+                        especially while maintaining a constant Wi-Fi connection to a server. Managing state transitions
+                        (e.g., scrolling vs. clicking) purely in C++ can quickly result in "spaghetti code."
+                    </p>
+                </div>
+
+                <div>
+                    <h4 style="color: var(--text-main); margin-bottom: 1rem;">The Engineering Solution</h4>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">
+                        Implemented LVGL 8.x with a modular ESPHome configuration (`display.yaml` / `sensors.yaml`).
+                        Instead of redrawing the screen, the display uses a `tileview` widget. The rotary encoder
+                        triggers lightweight lambda scripts that simply shift the active tile or update specific label
+                        properties, freeing CPU cycles and ensuring smooth 60fps interaction.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Code Blocks Section -->
+        <section style="margin: 4rem 0;">
+            <h3 style="margin-bottom: 2rem;">Firmware Implementation</h3>
+
+            <h4 style="color: var(--text-main); margin-bottom: 0.5rem;">1. Display Layout Initialization (LVGL)</h4>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Defining the 1.9" ST7789V display parameters and
+                establishing the LVGL Tileview structure to handle the "Main Nav" vs "Control Page" natively in
+                hardware.</p>
+            <div class="code-block">
+                <span class="code-property">display:</span>
+                - <span class="code-property">platform:</span> <span class="code-string">st7789v</span>
+                <span class="code-property">id:</span> <span class="code-string">my_display</span>
+                <span class="code-property">height:</span> <span class="code-string">320</span>
+                <span class="code-property">width:</span> <span class="code-string">170</span>
+                <span class="code-property">offset_height:</span> <span class="code-string">35</span> <span
+                    class="code-comment"># Critical for 1.9" boundary alignment</span>
+                <span class="code-property">rotation:</span> <span class="code-string">270</span>
+
+                <span class="code-property">lvgl:</span>
+                <span class="code-property">pages:</span>
+                - <span class="code-property">id:</span> <span class="code-string">main_nav_page</span>
+                <span class="code-property">widgets:</span>
+                - <span class="code-property">tileview:</span>
+                <span class="code-property">id:</span> <span class="code-string">main_tileview</span>
+                <span class="code-property">tiles:</span>
+                - <span class="code-property">id:</span> <span class="code-string">tile_0</span>
+                <span class="code-property">column:</span> <span class="code-string">0</span>
+                <span class="code-property">row:</span> <span class="code-string">0</span>
+                <span class="code-comment"># ... Nested label widgets setup</span>
+                - <span class="code-property">id:</span> <span class="code-string">control_page</span>
+                <span class="code-property">widgets:</span>
+                - <span class="code-property">label:</span> { <span class="code-property">id:</span> <span
+                    class="code-string">ctrl_title</span>, <span class="code-property">text:</span> <span
+                    class="code-string">"CONTROLE"</span> }
+                - <span class="code-property">bar:</span> { <span class="code-property">id:</span> <span
+                    class="code-string">ctrl_bar</span>, <span class="code-property">width:</span> <span
+                    class="code-string">80%</span> }
+            </div>
+
+            <h4 style="color: var(--text-main); margin-bottom: 0.5rem; margin-top: 3rem;">2. C++ State Logic (Rotary
+                Encoder)</h4>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Handling the physical inputs (GPIO 40, 41, 42). A
+                lambda function interprets the rotation differently based on whether the device is in navigation mode or
+                active control mode.</p>
+            <div class="code-block">
+                <span class="code-property">sensor:</span>
+                - <span class="code-property">platform:</span> <span class="code-string">rotary_encoder</span>
+                <span class="code-property">id:</span> <span class="code-string">physical_encoder</span>
+                <span class="code-property">pin_a:</span> <span class="code-string">GPIO40</span>
+                <span class="code-property">pin_b:</span> <span class="code-string">GPIO41</span>
+                <span class="code-property">on_clockwise:</span>
+                - <span class="code-property">lambda:</span> <span class="code-string">|-
+                    if (!id(control_mode)) {
+                    // Navigation mode: step through the 6 main menu items
+                    id(selected_index) = (id(selected_index) + 1) % 6;
+                    } else {
+                    // Control mode: Increment brightness/value by 5%
+                    id(brightness_val) = min(100, id(brightness_val) + 5);
+                    }
+                    id(script_update_ui).execute();</span>
+
+                <span class="code-property">binary_sensor:</span>
+                - <span class="code-property">platform:</span> <span class="code-string">gpio</span>
+                <span class="code-property">id:</span> <span class="code-string">luna_encoder_click</span>
+                <span class="code-property">pin:</span> <span class="code-string">GPIO42</span>
+                <span class="code-property">on_click:</span>
+                - <span class="code-property">lambda:</span> <span class="code-string">|-
+                    id(control_mode) = !id(control_mode);
+                    if (id(control_mode)) lv_scr_load_anim(id(control_page)->obj, LV_SCR_LOAD_ANIM_FADE_ON, 200, 0,
+                    false);
+                    else lv_scr_load_anim(id(main_nav_page)->obj, LV_SCR_LOAD_ANIM_FADE_ON, 200, 0, false);</span>
+            </div>
+
+            <h4 style="color: var(--text-main); margin-bottom: 0.5rem; margin-top: 3rem;">3. Direct Home Assistant Sync
+                (Native API)</h4>
+            <p style="color: var(--text-muted); margin-bottom: 1rem;">Defining services in `api.yaml` that Home
+                Assistant calls directly to dynamically push labels and states to the display.</p>
+            <div class="code-block">
+                <span class="code-property">api:</span>
+                <span class="code-property">services:</span>
+                - <span class="code-property">service:</span> <span class="code-string">update_status_text</span>
+                <span class="code-property">variables:</span>
+                <span class="code-property">new_status:</span> <span class="code-string">string</span>
+                <span class="code-property">then:</span>
+                - <span class="code-property">lambda:</span> <span
+                    class="code-string">'lv_label_set_text(id(ctrl_status), new_status.c_str());'</span>
+
+                - <span class="code-property">service:</span> <span class="code-string">sync_luna_values</span>
+                <span class="code-property">variables:</span>
+                <span class="code-property">brightness:</span> <span class="code-string">int</span>
+                <span class="code-property">then:</span>
+                - <span class="code-property">lambda:</span> <span class="code-string">|-
+                    id(brightness_val) = brightness;
+                    id(luna_encoder_sensor).publish_state(brightness);
+                    lv_bar_set_value(id(ctrl_bar), brightness, LV_ANIM_OFF);</span>
+            </div>
+        </section>
+
+        <!-- Gallery / Build Process -->
+        <section style="margin: 4rem 0;">
+            <h3 style="margin-bottom: 2rem;">Build Process & Circuit</h3>
+
+            <style>
+                .luna-gallery-fixed {
+                    display: grid;
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 1.5rem;
+                    align-items: stretch;
+                }
+
+                .luna-gallery-fixed .gallery-item {
+                    margin: 0;
+                    display: flex;
+                    flex-direction: column;
+                }
+
+                .luna-gallery-fixed img,
+                .luna-gallery-fixed video {
+                    flex: none;
+                    width: 100%;
+                    aspect-ratio: 16 / 9;
+                    object-fit: contain;
+                    background-color: #0b1120;
+                    border-radius: 12px 12px 0 0;
+                    display: block;
+                }
+
+                .luna-gallery-fixed .gallery-caption {
+                    margin-top: 0;
+                    border-radius: 0 0 12px 12px;
+                    flex-grow: 1;
+                    /* allow captions to stretch evenly if texts differ */
+                }
+
+                @media (max-width: 768px) {
+                    .luna-gallery-fixed {
+                        grid-template-columns: 1fr;
+                    }
+                }
+            </style>
+
+            <div class="luna-gallery-fixed">
+                <div class="gallery-item">
+                    <img src="assets/media/luna/luna_circuito.png" alt="Luna Control PCB Circuit">
+                    <div class="gallery-caption">Prototyping circuit showing ESP32-S3 interconnections with ST7789
+                        display and encoder inputs.</div>
+                </div>
+
+                <div class="gallery-item">
+                    <video src="assets/media/luna/timelapse_luna_topo.mp4" controls autoplay muted loop playsinline
+                        preload="metadata"></video>
+                    <div class="gallery-caption">Time-lapse of the 3D printing process for the upper enclosure case.
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <video src="assets/media/luna/timelapse_luna.mp4" controls autoplay muted loop playsinline
+                        preload="metadata"></video>
+                    <div class="gallery-caption">Time-lapse of the 3D printing process for the lower enclosure base.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer style="text-align: center; padding: 4rem 2rem; border-top: 1px solid var(--border);">
+        <h3 style="margin-bottom: 1.5rem;">The Intersection of Hardware and Home Automation</h3>
+        <p
+            style="color: var(--text-muted); margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+            Luna Control translates the tactile satisfaction of physical switches into the expansive ecosystem of
+            network-based Home Assistant routines.
+        </p>
+        <a href="index.html#projects" class="btn btn-primary"
+            style="background: transparent; border: 1px solid var(--primary); color: var(--primary); box-shadow: none;">
+            Return to Portfolio
+        </a>
+    </footer>
+
+</body>
+
+</html>

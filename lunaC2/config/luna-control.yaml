@@ -1,0 +1,25 @@
+esphome:
+  name: luna-control
+  friendly_name: Luna Control
+  on_boot:
+    priority: -10
+    then:
+      - light.turn_on: luna_backlight
+      - script.execute: script_update_ui
+
+esp32:
+  board: esp32-s3-devkitc-1
+  framework:
+    type: arduino
+
+psram:
+  mode: octal
+
+# Modular Configuration
+packages:
+  core: !include ../common/core.yaml
+  wifi: !include ../common/wifi.yaml
+  api: !include ../common/api.yaml
+  display: !include ../common/display.yaml
+  sensors: !include ../common/sensors.yaml
+  output: !include ../common/output.yaml

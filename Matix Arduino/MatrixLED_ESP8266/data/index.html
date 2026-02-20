@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matriz LED - Controle Web</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🎨 Matriz LED Controller</h1>
+            <div class="status">
+                <span class="status-dot"></span>
+                <span id="statusText">Conectado</span>
+            </div>
+        </header>
+
+        <!-- Controle de Efeitos -->
+        <section class="card">
+            <h2>✨ Efeitos</h2>
+            <div class="effects-grid">
+                <button class="effect-btn" data-effect="0">
+                    <span class="emoji">🌈</span>
+                    <span>Rainbow</span>
+                </button>
+                <button class="effect-btn" data-effect="1">
+                    <span class="emoji">🔴</span>
+                    <span>Red Wipe</span>
+                </button>
+                <button class="effect-btn" data-effect="2">
+                    <span class="emoji">🟢</span>
+                    <span>Green Wipe</span>
+                </button>
+                <button class="effect-btn" data-effect="3">
+                    <span class="emoji">🔵</span>
+                    <span>Blue Wipe</span>
+                </button>
+                <button class="effect-btn" data-effect="4">
+                    <span class="emoji">🎭</span>
+                    <span>Theater</span>
+                </button>
+                <button class="effect-btn" data-effect="5">
+                    <span class="emoji">💓</span>
+                    <span>Pulse</span>
+                </button>
+                <button class="effect-btn" data-effect="6">
+                    <span class="emoji">✨</span>
+                    <span>Sparkle</span>
+                </button>
+                <button class="effect-btn" data-effect="7">
+                    <span class="emoji">❤️</span>
+                    <span>Coração</span>
+                </button>
+                <button class="effect-btn" data-effect="8">
+                    <span class="emoji">😊</span>
+                    <span>Smile</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Controle de Brilho -->
+        <section class="card">
+            <h2>💡 Brilho</h2>
+            <div class="slider-container">
+                <input type="range" id="brightnessSlider" min="10" max="255" value="50" class="slider">
+                <span id="brightnessValue" class="slider-value">50</span>
+            </div>
+        </section>
+
+        <!-- Controle de Velocidade -->
+        <section class="card">
+            <h2>⚡ Velocidade</h2>
+            <div class="slider-container">
+                <input type="range" id="speedSlider" min="10" max="200" value="50" class="slider">
+                <span id="speedValue" class="slider-value">50</span>
+            </div>
+            <p class="hint">Menor = Mais Rápido</p>
+        </section>
+
+        <!-- Seletor de Cor Personalizada -->
+        <section class="card">
+            <h2>🎨 Cor Personalizada</h2>
+            <div class="color-picker-container">
+                <input type="color" id="colorPicker" value="#ff00ff">
+                <button id="applyColorBtn" class="btn btn-primary">Aplicar Cor</button>
+            </div>
+        </section>
+
+        <!-- Modo Automático -->
+        <section class="card">
+            <h2>🔄 Modo Automático</h2>
+            <div class="toggle-container">
+                <label class="switch">
+                    <input type="checkbox" id="autoModeToggle" checked>
+                    <span class="switch-slider"></span>
+                </label>
+                <span id="autoModeText">Ativado</span>
+            </div>
+            <p class="hint">Quando desativado, o efeito fica fixo</p>
+        </section>
+
+        <!-- Configurações WiFi -->
+        <section class="card">
+            <h2>📡 Configurações WiFi</h2>
+            <button id="resetWifiBtn" class="btn btn-danger">Reconfigurar WiFi</button>
+            <p class="hint">O ESP8266 irá reiniciar em modo AP</p>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>IP: <span id="ipAddress">Carregando...</span></p>
+            <p>ESP8266 D1 Mini + WS2812B Matrix</p>
+        </footer>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>

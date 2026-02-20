@@ -1,0 +1,23 @@
+api:
+  services:
+    - service: update_slot_label
+      variables:
+        slot_num: int
+        new_name: string
+      then:
+        - lambda: |-
+            lv_obj_t* labels[] = {id(lb_0), id(lb_1), id(lb_2), id(lb_3), id(lb_4), id(lb_5)};
+            if (slot_num >= 0 && slot_num < 6) lv_label_set_text(labels[slot_num], new_name.c_str());
+    - service: update_status_text
+      variables:
+        new_status: string
+      then:
+        - lambda: 'lv_label_set_text(id(ctrl_status), new_status.c_str());'
+    - service: sync_luna_values
+      variables:
+        brightness: int
+      then:
+        - lambda: |-
+            id(brightness_val) = brightness;
+            id(luna_encoder_sensor).publish_state(brightness);
+            lv_bar_set_value(id(ctrl_bar), brightness, LV_ANIM_OFF);

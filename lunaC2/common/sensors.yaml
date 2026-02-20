@@ -1,0 +1,57 @@
+sensor:
+  - platform: template
+    name: "Luna Selected Index"
+    id: luna_selected_index
+    accuracy_decimals: 0
+  - platform: template
+    name: "Luna Encoder Value"
+    id: luna_encoder_sensor
+    accuracy_decimals: 0
+  - platform: template
+    name: "Luna Active Mode"
+    id: luna_active_mode
+    accuracy_decimals: 0
+
+  - platform: rotary_encoder
+    id: physical_encoder
+    pin_a: GPIO40
+    pin_b: GPIO41
+    resolution: 2
+    on_clockwise:
+      - lambda: |-
+          if (!id(control_mode)) id(selected_index) = (id(selected_index) + 1) % 6;
+          else id(brightness_val) = min(100, id(brightness_val) + 5);
+          id(script_update_ui).execute();
+    on_anticlockwise:
+      - lambda: |-
+          if (!id(control_mode)) id(selected_index) = (id(selected_index) <= 0) ? 5 : id(selected_index) - 1;
+          else id(brightness_val) = max(0, id(brightness_val) - 5);
+          id(script_update_ui).execute();
+
+binary_sensor:
+  - platform: gpio
+    id: luna_power_button
+    name: "Luna Power Button" # GPIO 1
+    pin: {number: GPIO1, mode: INPUT_PULLUP, inverted: true}
+  - platform: gpio
+    id: luna_intensity_button
+    name: "Luna Intensity Button" # GPIO 2
+    pin: {number: GPIO2, mode: INPUT_PULLUP, inverted: true}
+    on_click:
+      - lambda: 'id(control_sub_mode) = 0; id(script_update_ui).execute();'
+  - platform: gpio
+    id: luna_color_button
+    name: "Luna Color Button" # GPIO 4
+    pin: {number: GPIO4, mode: INPUT_PULLUP, inverted: true}
+    on_click:
+      - lambda: 'id(control_sub_mode) = (id(control_sub_mode) == 1) ? 2 : 1; id(script_update_ui).execute();'
+  - platform: gpio
+    id: luna_encoder_click
+    name: "Luna Encoder Click" # GPIO 42
+    pin: {number: GPIO42, mode: INPUT_PULLUP, inverted: true}
+    on_click:
+      - lambda: |-
+          id(control_mode) = !id(control_mode);
+          if (id(control_mode)) lv_scr_load_anim(id(control_page)->obj, LV_SCR_LOAD_ANIM_FADE_ON, 200, 0, false);
+          else lv_scr_load_anim(id(main_nav_page)->obj, LV_SCR_LOAD_ANIM_FADE_ON, 200, 0, false);
+          id(script_update_ui).execute();

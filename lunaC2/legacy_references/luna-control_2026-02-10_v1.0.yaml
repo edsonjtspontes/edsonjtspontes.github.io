@@ -1,0 +1,734 @@
+# Luna Control firmware backup
+# Date: 2026-02-10
+# Version: v1.0
+
+esphome:
+  name: luna-control
+  on_boot:
+    priority: -100
+    then:
+      - light.turn_on:
+          id: backlight
+          brightness: 100%
+      - script.execute: ui_show_list
+
+esp32:
+  board: lolin_s2_mini
+  variant: ESP32S2
+  framework:
+    type: esp-idf
+
+logger:
+  level: WARN
+  baud_rate: 0
+
+api:
+
+ota:
+
+wifi:
+  ap: {}
+  power_save_mode: none
+
+captive_portal:
+
+spi:
+  clk_pin: GPIO7
+  mosi_pin: GPIO9
+
+display:
+  - platform: st7735
+    id: st7735_display
+    model: "INITR_18BLACKTAB"
+    cs_pin: GPIO1
+    dc_pin: GPIO3
+    reset_pin: GPIO5
+    rotation: 90
+    device_width: 128
+    device_height: 160
+    col_start: 0
+    row_start: 0
+    eight_bit_color: true
+    data_rate: 20MHz
+    update_interval: 1s
+    auto_clear_enabled: false
+
+output:
+  - platform: ledc
+    pin: GPIO11
+    id: backlight_pwm
+
+light:
+  - platform: monochromatic
+    id: backlight
+    name: "Luna Backlight"
+    output: backlight_pwm
+    default_transition_length: 0s
+
+globals:
+  - id: ui_screen
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: menu_index
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: rgb_mode
+    type: int
+    restore_value: no
+    initial_value: '0'
+  - id: rgb_hue
+    type: int
+    restore_value: yes
+    initial_value: '0'
+  - id: rgb_brightness
+    type: int
+    restore_value: yes
+    initial_value: '128'
+  - id: media_volume
+    type: int
+    restore_value: yes
+    initial_value: '30'
+  - id: rgb_transition
+    type: float
+    restore_value: yes
+    initial_value: '0.20'
+  - id: white_temp_kelvin
+    type: int
+    restore_value: yes
+    initial_value: '3500'
+  - id: last_nav_ms
+    type: uint32_t
+    restore_value: no
+    initial_value: '0'
+
+select:
+  - platform: template
+    id: slot1_entity
+    name: "Luna Slot 1 Entity"
+    optimistic: true
+    options:
+      - light.luminaria_do_quarto
+      - light.luminaria_da_sala
+      - light.abajur_verde
+    initial_option: light.luminaria_do_quarto
+
+  - platform: template
+    id: slot2_entity
+    name: "Luna Slot 2 Entity"
+    optimistic: true
+    options:
+      - light.luminaria_do_quarto
+      - light.luminaria_da_sala
+      - light.abajur_verde
+    initial_option: light.luminaria_da_sala
+
+  - platform: template
+    id: slot3_entity
+    name: "Luna Slot 3 Entity"
+    optimistic: true
+    options:
+      - light.luminaria_do_quarto
+      - light.luminaria_da_sala
+      - light.abajur_verde
+    initial_option: light.abajur_verde
+
+  - platform: template
+    id: slot4_entity
+    name: "Luna Slot 4 Entity"
+    optimistic: true
+    options:
+      - media_player.apple_tv
+    initial_option: media_player.apple_tv
+
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: GPIO10
+      mode: INPUT_PULLUP
+      inverted: true
+    id: btn_left
+    filters:
+      - delayed_on: 2ms
+      - delayed_off: 2ms
+    on_press:
+      - script.execute: btn_left_action
+
+  - platform: gpio
+    pin:
+      number: GPIO8
+      mode: INPUT_PULLUP
+      inverted: true
+    id: btn_mid
+    filters:
+      - delayed_on: 2ms
+      - delayed_off: 2ms
+    on_press:
+      - script.execute: btn_mid_action
+
+  - platform: gpio
+    pin:
+      number: GPIO12
+      mode: INPUT_PULLUP
+      inverted: true
+    id: btn_right
+    filters:
+      - delayed_on: 2ms
+      - delayed_off: 2ms
+    on_press:
+      - script.execute: btn_right_action
+
+  - platform: gpio
+    pin:
+      number: GPIO6
+      mode: INPUT_PULLUP
+      inverted: true
+    id: enc_btn
+    filters:
+      - delayed_on: 2ms
+      - delayed_off: 2ms
+    on_press:
+      - script.execute: encoder_click_action
+
+sensor:
+  - platform: rotary_encoder
+    id: encoder
+    pin_a: GPIO2
+    pin_b: GPIO4
+    resolution: 4
+    on_clockwise:
+      - script.execute: encoder_cw
+    on_anticlockwise:
+      - script.execute: encoder_ccw
+
+lvgl:
+  displays:
+    - st7735_display
+  buffer_size: 25%
+  log_level: NONE
+  disp_bg_color: 0x111213
+
+  pages:
+    - id: page_list
+      bg_color: 0x111213
+      widgets:
+        - label:
+            id: list_title
+            x: 4
+            y: 0
+            width: 152
+            height: 18
+            text: "DISPOSITIVOS"
+            text_color: 0xFFFFFF
+        - label:
+            id: list_item_0
+            x: 6
+            y: 24
+            width: 148
+            height: 16
+            text: "> item"
+            text_color: 0xFFFFFF
+        - label:
+            id: list_item_1
+            x: 6
+            y: 44
+            width: 148
+            height: 16
+            text: "  item"
+            text_color: 0x9CA3AF
+        - label:
+            id: list_item_2
+            x: 6
+            y: 64
+            width: 148
+            height: 16
+            text: "  item"
+            text_color: 0x9CA3AF
+        - label:
+            id: list_item_3
+            x: 6
+            y: 84
+            width: 148
+            height: 16
+            text: "  item"
+            text_color: 0x9CA3AF
+        - label:
+            id: list_hint
+            x: 6
+            y: 110
+            width: 148
+            height: 16
+            text: "ENC: ENTRA"
+            text_color: 0x666666
+
+    - id: page_light
+      bg_color: 0x111213
+      widgets:
+        - label:
+            id: header_title
+            x: 4
+            y: 0
+            width: 152
+            height: 18
+            text: "LUMINARIA"
+            text_color: 0xFFFFFF
+        - line:
+            id: header_line
+            x: 0
+            y: 18
+            width: 160
+            height: 2
+            points:
+              - 0, 0
+              - 160, 0
+            line_color: 0x444444
+        - label:
+            id: mode_label
+            x: 4
+            y: 24
+            width: 152
+            height: 16
+            text: "BRILHO"
+            text_color: 0x9C9C9C
+        - bar:
+            id: light_bar
+            x: 10
+            y: 46
+            width: 140
+            height: 14
+            value: 50
+            min_value: 0
+            max_value: 100
+            indicator:
+              bg_color: 0xA0A0A0
+            bg_color: 0x1F2937
+        - label:
+            id: hint_label
+            x: 4
+            y: 66
+            width: 152
+            height: 16
+            text: "ENC: AJUSTA"
+            text_color: 0x666666
+        - button:
+            x: 4
+            y: 98
+            width: 48
+            height: 32
+            bg_color: 0x595959
+            widgets:
+              - label:
+                  text: "ON"
+                  text_color: 0xE0E0E0
+        - button:
+            x: 56
+            y: 98
+            width: 48
+            height: 32
+            bg_color: 0x595959
+            widgets:
+              - label:
+                  text: "COR"
+                  text_color: 0xE0E0E0
+        - button:
+            x: 108
+            y: 98
+            width: 48
+            height: 32
+            bg_color: 0x595959
+            widgets:
+              - label:
+                  text: "BRI"
+                  text_color: 0xE0E0E0
+
+    - id: page_media
+      bg_color: 0x111213
+      widgets:
+        - label:
+            id: media_title
+            x: 4
+            y: 0
+            width: 152
+            height: 18
+            text: "MIDIA"
+            text_color: 0xFFFFFF
+        - bar:
+            id: media_bar
+            x: 10
+            y: 40
+            width: 140
+            height: 14
+            value: 30
+            min_value: 0
+            max_value: 100
+            indicator:
+              bg_color: 0xA0A0A0
+            bg_color: 0x1F2937
+        - label:
+            id: media_hint
+            x: 4
+            y: 60
+            width: 152
+            height: 16
+            text: "ENC: VOLUME"
+            text_color: 0x666666
+        - button:
+            x: 4
+            y: 98
+            width: 48
+            height: 32
+            bg_color: 0x595959
+            widgets:
+              - label:
+                  text: "PREV"
+                  text_color: 0xE0E0E0
+        - button:
+            x: 56
+            y: 98
+            width: 48
+            height: 32
+            bg_color: 0x595959
+            widgets:
+              - label:
+                  text: "PLAY"
+                  text_color: 0xE0E0E0
+        - button:
+            x: 108
+            y: 98
+            width: 48
+            height: 32
+            bg_color: 0x595959
+            widgets:
+              - label:
+                  text: "NEXT"
+                  text_color: 0xE0E0E0
+
+script:
+  - id: ui_show_list
+    then:
+      - lambda: 'id(ui_screen) = 0;'
+      - lvgl.page.show: page_list
+      - script.execute: ui_list_update_debounced
+
+  - id: ui_list_update
+    then:
+      - lvgl.label.update:
+          id: list_item_0
+          text: !lambda |-
+            std::string s = std::string(id(slot1_entity).current_option());
+            if (s.rfind("light.", 0) == 0) s = s.substr(6);
+            for (auto &c : s) if (c == '_') c = ' ';
+            return (id(menu_index) == 0 ? "> " : "  ") + s;
+      - lvgl.label.update:
+          id: list_item_1
+          text: !lambda |-
+            std::string s = std::string(id(slot2_entity).current_option());
+            if (s.rfind("light.", 0) == 0) s = s.substr(6);
+            for (auto &c : s) if (c == '_') c = ' ';
+            return (id(menu_index) == 1 ? "> " : "  ") + s;
+      - lvgl.label.update:
+          id: list_item_2
+          text: !lambda |-
+            std::string s = std::string(id(slot3_entity).current_option());
+            if (s.rfind("light.", 0) == 0) s = s.substr(6);
+            for (auto &c : s) if (c == '_') c = ' ';
+            return (id(menu_index) == 2 ? "> " : "  ") + s;
+      - lvgl.label.update:
+          id: list_item_3
+          text: !lambda |-
+            std::string s = std::string(id(slot4_entity).current_option());
+            if (s.rfind("media_player.", 0) == 0) s = s.substr(13);
+            for (auto &c : s) if (c == '_') c = ' ';
+            return (id(menu_index) == 3 ? "> " : "  ") + s;
+
+  - id: ui_list_update_debounced
+    mode: restart
+    then:
+      - delay: 30ms
+      - script.execute: ui_list_update
+
+  - id: ui_show_light
+    then:
+      - lambda: 'id(ui_screen) = 1;'
+      - lvgl.page.show: page_light
+      - script.execute: ui_light_update_debounced
+
+  - id: ui_show_media
+    then:
+      - lambda: 'id(ui_screen) = 2;'
+      - lvgl.page.show: page_media
+
+  - id: ui_light_update
+    then:
+      - lvgl.label.update:
+          id: header_title
+          text: !lambda |-
+            std::string s;
+            if (id(menu_index) == 0) s = std::string(id(slot1_entity).current_option());
+            else if (id(menu_index) == 1) s = std::string(id(slot2_entity).current_option());
+            else s = std::string(id(slot3_entity).current_option());
+            if (s.rfind("light.", 0) == 0) s = s.substr(6);
+            for (auto &c : s) if (c == '_') c = ' ';
+            return s;
+      - lvgl.label.update:
+          id: mode_label
+          text: !lambda |-
+            if (id(rgb_mode) == 0) return std::string("BRILHO");
+            if (id(rgb_mode) == 1) return std::string("COR");
+            return std::string("BRANCO");
+      - lvgl.bar.update:
+          id: light_bar
+          value: !lambda |-
+            return (int) round(id(rgb_brightness) * 100.0 / 255.0);
+          animated: false
+
+  - id: ui_light_update_debounced
+    mode: restart
+    then:
+      - delay: 20ms
+      - script.execute: ui_light_update
+
+  - id: apply_change
+    mode: restart
+    then:
+      - delay: 60ms
+      - if:
+          condition:
+            lambda: 'return id(ui_screen) == 1;'
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(rgb_mode) == 0;'
+                then:
+                  - homeassistant.action:
+                      action: light.turn_on
+                      data_template:
+                        entity_id: "{{ entity }}"
+                        brightness: "{{ brightness }}"
+                        transition: "{{ transition }}"
+                      variables:
+                        entity: |-
+                          if (id(menu_index) == 0) return std::string(id(slot1_entity).current_option());
+                          if (id(menu_index) == 1) return std::string(id(slot2_entity).current_option());
+                          return std::string(id(slot3_entity).current_option());
+                        brightness: |-
+                          char buf[8];
+                          sprintf(buf, "%d", id(rgb_brightness));
+                          return std::string(buf);
+                        transition: |-
+                          char buf[16];
+                          sprintf(buf, "%.2f", id(rgb_transition));
+                          return std::string(buf);
+                else:
+                  - if:
+                      condition:
+                        lambda: 'return id(rgb_mode) == 1;'
+                      then:
+                        - homeassistant.action:
+                            action: light.turn_on
+                            data_template:
+                              entity_id: "{{ entity }}"
+                              hs_color: "{{ hs }}"
+                              brightness: "{{ brightness }}"
+                              transition: "{{ transition }}"
+                            variables:
+                              entity: |-
+                                if (id(menu_index) == 0) return std::string(id(slot1_entity).current_option());
+                                if (id(menu_index) == 1) return std::string(id(slot2_entity).current_option());
+                                return std::string(id(slot3_entity).current_option());
+                              hs: |-
+                                char buf[24];
+                                sprintf(buf, "[%d,100]", id(rgb_hue));
+                                return std::string(buf);
+                              brightness: |-
+                                char buf[8];
+                                sprintf(buf, "%d", id(rgb_brightness));
+                                return std::string(buf);
+                              transition: |-
+                                char buf[16];
+                                sprintf(buf, "%.2f", id(rgb_transition));
+                                return std::string(buf);
+                      else:
+                        - homeassistant.action:
+                            action: light.turn_on
+                            data_template:
+                              entity_id: "{{ entity }}"
+                              color_temp_kelvin: "{{ temp }}"
+                              brightness: "{{ brightness }}"
+                              transition: "{{ transition }}"
+                            variables:
+                              entity: |-
+                                if (id(menu_index) == 0) return std::string(id(slot1_entity).current_option());
+                                if (id(menu_index) == 1) return std::string(id(slot2_entity).current_option());
+                                return std::string(id(slot3_entity).current_option());
+                              temp: |-
+                                char buf[8];
+                                sprintf(buf, "%d", id(white_temp_kelvin));
+                                return std::string(buf);
+                              brightness: |-
+                                char buf[8];
+                                sprintf(buf, "%d", id(rgb_brightness));
+                                return std::string(buf);
+                              transition: |-
+                                char buf[16];
+                                sprintf(buf, "%.2f", id(rgb_transition));
+                                return std::string(buf);
+          else:
+            - if:
+                condition:
+                  lambda: 'return id(ui_screen) == 2;'
+                then:
+                  - homeassistant.action:
+                      action: media_player.volume_set
+                      data_template:
+                        entity_id: "{{ entity }}"
+                        volume_level: "{{ level }}"
+                      variables:
+                        entity: |-
+                          return std::string(id(slot4_entity).current_option());
+                        level: |-
+                          char buf[16];
+                          sprintf(buf, "%.2f", (float) id(media_volume) / 100.0);
+                          return std::string(buf);
+
+  - id: encoder_cw
+    then:
+      - lambda: |-
+          uint32_t now = millis();
+          if (id(ui_screen) == 0) {
+            if (now - id(last_nav_ms) < 60) return;
+            id(last_nav_ms) = now;
+            id(menu_index) = (id(menu_index) + 1) % 4;
+            return;
+          }
+          if (id(ui_screen) == 1) {
+            if (id(rgb_mode) == 0) id(rgb_brightness) = std::min(255, id(rgb_brightness) + 5);
+            else if (id(rgb_mode) == 1) id(rgb_hue) = (id(rgb_hue) + 3) % 360;
+            else id(rgb_brightness) = std::min(255, id(rgb_brightness) + 5);
+          } else {
+            id(media_volume) = std::min(100, id(media_volume) + 2);
+          }
+      - if:
+          condition:
+            lambda: 'return id(ui_screen) == 0;'
+          then:
+            - script.execute: ui_list_update_debounced
+          else:
+            - script.execute: ui_light_update_debounced
+            - script.execute: apply_change
+
+  - id: encoder_ccw
+    then:
+      - lambda: |-
+          uint32_t now = millis();
+          if (id(ui_screen) == 0) {
+            if (now - id(last_nav_ms) < 60) return;
+            id(last_nav_ms) = now;
+            id(menu_index) = (id(menu_index) + 3) % 4;
+            return;
+          }
+          if (id(ui_screen) == 1) {
+            if (id(rgb_mode) == 0) id(rgb_brightness) = std::max(0, id(rgb_brightness) - 5);
+            else if (id(rgb_mode) == 1) id(rgb_hue) = (id(rgb_hue) + 360 - 3) % 360;
+            else id(rgb_brightness) = std::max(0, id(rgb_brightness) - 5);
+          } else {
+            id(media_volume) = std::max(0, id(media_volume) - 2);
+          }
+      - if:
+          condition:
+            lambda: 'return id(ui_screen) == 0;'
+          then:
+            - script.execute: ui_list_update_debounced
+          else:
+            - script.execute: ui_light_update_debounced
+            - script.execute: apply_change
+
+  - id: encoder_click_action
+    then:
+      - if:
+          condition:
+            lambda: 'return id(ui_screen) == 0;'
+          then:
+            - if:
+                condition:
+                  lambda: 'return id(menu_index) == 3;'
+                then:
+                  - script.execute: ui_show_media
+                else:
+                  - script.execute: ui_show_light
+          else:
+            - script.execute: ui_show_list
+
+  - id: btn_left_action
+    then:
+      - if:
+          condition:
+            lambda: 'return id(ui_screen) == 1;'
+          then:
+            - homeassistant.action:
+                action: light.toggle
+                data_template:
+                  entity_id: "{{ entity }}"
+                variables:
+                  entity: |-
+                    if (id(menu_index) == 0) return std::string(id(slot1_entity).current_option());
+                    if (id(menu_index) == 1) return std::string(id(slot2_entity).current_option());
+                    return std::string(id(slot3_entity).current_option());
+          else:
+            - if:
+                condition:
+                  lambda: 'return id(ui_screen) == 2;'
+                then:
+                  - homeassistant.action:
+                      action: media_player.media_previous_track
+                      data_template:
+                        entity_id: "{{ entity }}"
+                      variables:
+                        entity: |-
+                          return std::string(id(slot4_entity).current_option());
+
+  - id: btn_mid_action
+    then:
+      - if:
+          condition:
+            lambda: 'return id(ui_screen) == 1;'
+          then:
+            - lambda: |-
+                if (id(rgb_mode) == 1) id(rgb_mode) = 2; else id(rgb_mode) = 1;
+            - script.execute: ui_light_update_debounced
+            - script.execute: apply_change
+          else:
+            - if:
+                condition:
+                  lambda: 'return id(ui_screen) == 2;'
+                then:
+                  - homeassistant.action:
+                      action: media_player.media_play_pause
+                      data_template:
+                        entity_id: "{{ entity }}"
+                      variables:
+                        entity: |-
+                          return std::string(id(slot4_entity).current_option());
+
+  - id: btn_right_action
+    then:
+      - if:
+          condition:
+            lambda: 'return id(ui_screen) == 1;'
+          then:
+            - lambda: 'id(rgb_mode) = 0;'
+            - script.execute: ui_light_update_debounced
+            - script.execute: apply_change
+          else:
+            - if:
+                condition:
+                  lambda: 'return id(ui_screen) == 2;'
+                then:
+                  - homeassistant.action:
+                      action: media_player.media_next_track
+                      data_template:
+                        entity_id: "{{ entity }}"
+                      variables:
+                        entity: |-
+                          return std::string(id(slot4_entity).current_option());
